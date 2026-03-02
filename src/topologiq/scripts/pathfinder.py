@@ -282,15 +282,18 @@ def core_pathfinder_bfs(
 
         # Try moving in all directions
         scale = 2 if "o" in curr_kind else 1  # Block is pipe iff "o" in kind
+
+        try:
+            full_path_coords = get_taken_coords(path[current_block])
+        except Exception as _:
+            full_path_coords = None
+
         for dx, dy, dz in moves:
             # Set exploration parameters to next position in moves
             nxt_x, nxt_y, nxt_z = x + dx * scale, y + dy * scale, z + dz * scale
             nxt_coords = (nxt_x, nxt_y, nxt_z)
             curr_path_coords = [n[0] for n in path[current_block]]
-            try:
-                full_path_coords = get_taken_coords(path[current_block])
-            except Exception as _:
-                full_path_coords = None
+
             # Abort if next position has been taken
             if nxt_coords in taken:
                 continue
@@ -304,6 +307,7 @@ def core_pathfinder_bfs(
                         broken_beams = 0
                         min_exit_num = critical_beams[node_id][0]
                         beams = critical_beams[node_id][1]
+
                         for beam in beams:
                             beam_coords = beam[:6]
 
