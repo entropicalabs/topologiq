@@ -305,9 +305,11 @@ def core_pathfinder_bfs(
                         min_exit_num = critical_beams[node_id][0]
                         beams = critical_beams[node_id][1]
                         for beam in beams:
+                            beam_coords = beam[:6]
+
                             # If a coord breaks a beam, add one to broken beams because beam
                             # of node has been broken
-                            if any([coord in beam[:6] for coord in full_path_coords]):
+                            if any(coord in beam_coords for coord in full_path_coords):
                                 broken_beams += 1
                                 # Additionally, add any number of beam-to-beam clashes for the node
                                 # currently under investigation because, if they exist, they likely are already
@@ -316,7 +318,7 @@ def core_pathfinder_bfs(
                                     for n_id in nodes_with_critical_beams_id:
                                         all_beams = critical_beams[n_id][1]
                                         for single_beam in all_beams:
-                                            if any([coord in beam[:6] for coord in single_beam]):
+                                            if any(coord in beam_coords for coord in single_beam):
                                                 broken_beams += 1
 
                         adjust_for_source_node = 1 if node_id in src_tgt_ids else 0
@@ -347,7 +349,7 @@ def core_pathfinder_bfs(
                             min_exit_num = critical_beams[node_id][0]
                             beams = critical_beams[node_id][1]
                             for beam in beams:
-                                if any([coord in beam for coord in full_path_coords]):
+                                if any(coord in beam for coord in full_path_coords):
                                     broken_beams += 1
                             adjust_for_source_node = 1 if node_id in src_tgt_ids else 0
                             if len(beams) - broken_beams < (min_exit_num - adjust_for_source_node):
