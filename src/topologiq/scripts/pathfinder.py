@@ -283,10 +283,7 @@ def core_pathfinder_bfs(
         # Try moving in all directions
         scale = 2 if "o" in curr_kind else 1  # Block is pipe iff "o" in kind
 
-        try:
-            full_path_coords = get_taken_coords(path[current_block])
-        except Exception as _:
-            full_path_coords = None
+        full_path_coords = set(get_taken_coords(path[current_block]))
 
         for dx, dy, dz in moves:
             # Set exploration parameters to next position in moves
@@ -313,7 +310,7 @@ def core_pathfinder_bfs(
 
                             # If a coord breaks a beam, add one to broken beams because beam
                             # of node has been broken
-                            if any(coord in beam_coords for coord in full_path_coords):
+                            if not full_path_coords.isdisjoint(beam_coords):
                                 broken_beams += 1
                                 # Additionally, add any number of beam-to-beam clashes for the node
                                 # currently under investigation because, if they exist, they likely are already
@@ -353,7 +350,7 @@ def core_pathfinder_bfs(
                             min_exit_num = critical_beams[node_id][0]
                             beams = critical_beams[node_id][1]
                             for beam in beams:
-                                if any(coord in beam for coord in full_path_coords):
+                                if not full_path_coords.isdisjoint(beam):
                                     broken_beams += 1
                             adjust_for_source_node = 1 if node_id in src_tgt_ids else 0
                             if len(beams) - broken_beams < (min_exit_num - adjust_for_source_node):
