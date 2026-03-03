@@ -283,7 +283,7 @@ def core_pathfinder_bfs(
         # Try moving in all directions
         scale = 2 if "o" in curr_kind else 1  # Block is pipe iff "o" in kind
 
-        full_path_coords = set(get_taken_coords(path[current_block]))
+        full_path_coords = get_taken_coords(path[current_block])
 
         for dx, dy, dz in moves:
             # Set exploration parameters to next position in moves
@@ -481,7 +481,7 @@ def gen_tent_tgt_kinds(tgt_zx_type: str, tgt_kind: str | None = None) -> list[st
     return kind_family
 
 
-def get_taken_coords(all_blocks: list[StandardBlock]) -> list[StandardCoord]:
+def get_taken_coords(all_blocks: list[StandardBlock]) -> set[StandardCoord]:
     """Convert a series of blocks into a list of coordinates occupied by the blocks.
 
     Args:
@@ -494,7 +494,7 @@ def get_taken_coords(all_blocks: list[StandardBlock]) -> list[StandardCoord]:
 
     # Refuse operation if not given a list of blocks
     if not all_blocks:
-        return []
+        return set()
 
     # Add coords of first block
     taken_set = set()
@@ -540,7 +540,4 @@ def get_taken_coords(all_blocks: list[StandardBlock]) -> list[StandardCoord]:
                     if ext_cs:
                         taken_set.add(ext_cs)
 
-    # Make sure taken is unique
-    taken = list(taken_set)
-
-    return taken
+    return taken_set
