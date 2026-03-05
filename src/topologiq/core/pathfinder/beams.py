@@ -32,7 +32,7 @@ from topologiq.utils.classes import CubeBeams, StandardCoord
 ###############
 def check_critical_beams(
     critical_beams: dict[int, tuple[StandardCoord, int, CubeBeams, CubeBeams]],
-    full_path_coords: list[StandardCoord],
+    full_path_coords: frozenset[StandardCoord],
     nxt_coords: StandardCoord,
     tgt_coords: StandardCoord,
     src_tgt_ids: tuple[int, int],

@@ -53,7 +53,7 @@ def check_exits(
     src_c: StandardCoord,
     src_k: str | None,
     taken: list[StandardCoord],
-    coords_in_path: list[StandardCoord],
+    coords_in_path: frozenset[StandardCoord],
 ) -> tuple[int, CubeBeams, CubeBeams]:
     """Find the number of unobstructed exits for an arbitrary block.
 

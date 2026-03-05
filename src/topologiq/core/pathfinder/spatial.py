@@ -14,7 +14,7 @@ from topologiq.utils.classes import CubeBeams, StandardBlock, StandardCoord
 #######################
 # PATHS & COORDINATES #
 #######################
-def get_taken_coords(all_blocks: list[StandardBlock]) -> list[StandardCoord]:
+def get_taken_coords(all_blocks: list[StandardBlock]) -> frozenset[StandardCoord]:
     """Convert a series of blocks into a list of coordinates occupied by the blocks.
 
     Args:
@@ -27,7 +27,7 @@ def get_taken_coords(all_blocks: list[StandardBlock]) -> list[StandardCoord]:
 
     # Refuse operation if not given a list of blocks
     if not all_blocks:
-        return []
+        return frozenset()
 
     # Add coords of first block
     taken_set = set()
@@ -73,10 +73,7 @@ def get_taken_coords(all_blocks: list[StandardBlock]) -> list[StandardCoord]:
                     if ext_cs:
                         taken_set.add(ext_cs)
 
-    # Make sure taken is unique
-    taken = list(taken_set)
-
-    return taken
+    return frozenset(taken_set)
 
 
 def get_coords_for_current_move(
@@ -84,7 +81,9 @@ def get_coords_for_current_move(
     move: tuple[int, int, int],
     scale: int,
     path: dict[StandardBlock, list[StandardBlock]],
-) -> tuple[StandardCoord, list[StandardCoord], list[StandardCoord], tuple[int, int, int] | None]:
+) -> tuple[
+    StandardCoord, list[StandardCoord], frozenset[StandardCoord], tuple[int, int, int] | None
+]:
     """Update paths and generate the next coordinates for the current move.
 
     Args:
@@ -121,7 +120,7 @@ def get_coords_for_current_move(
     try:
         full_path_coords = get_taken_coords(path[current_block])
     except Exception as _:
-        full_path_coords = curr_path_coords
+        full_path_coords = frozenset(curr_path_coords)
 
     return nxt_coords, curr_path_coords, full_path_coords, mid_coords
 
@@ -184,7 +183,7 @@ def check_skip_move(
     src_tgt_ids: tuple[int, int],
     second_pass: bool,
     bounding_box: dict[str, dict[str, int]],
-    full_path_coords: list[StandardCoord],
+    full_path_coords: frozenset[StandardCoord],
     curr_kind: str,
     curr_path_coords: list[StandardCoord],
     mid_coords: tuple[int, int, int] | None,
