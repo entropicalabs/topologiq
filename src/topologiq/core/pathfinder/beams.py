@@ -31,7 +31,7 @@ from topologiq.utils.classes import CubeBeams, StandardCoord
 # CROSS EDGES #
 ###############
 def check_critical_beams(
-    critical_beams: dict[StandardCoord, int, tuple[int, CubeBeams], tuple[int, CubeBeams]],
+    critical_beams: dict[int, tuple[StandardCoord, int, CubeBeams, CubeBeams]],
     full_path_coords: list[StandardCoord],
     nxt_coords: StandardCoord,
     tgt_coords: StandardCoord,
