@@ -9,6 +9,12 @@
 /output/
 **/output
 
-# Python 
+# Python
 .venv/
 **/__pycache__/
+
+# Rust
+/target
+
+# C extensions
+*.so

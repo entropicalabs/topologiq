@@ -1,0 +1,23 @@
+[package]
+name = "topologiq"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# "cdylib" for Python extension module, "rlib" for Rust library.
+crate-type = ["cdylib", "rlib"]
+doc = false
+path = "rust/src/lib.rs"
+
+[dependencies]
+pyo3-stub-gen = "0.19.0"
+
+[dependencies.pyo3]
+version = "0.28.2"
+features = ["abi3-py310"]
+
+[[bin]]
+name = "stub_gen"
+path = "rust/src/bin/stub_gen.rs"
+doc = false

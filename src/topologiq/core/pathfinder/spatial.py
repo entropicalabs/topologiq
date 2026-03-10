@@ -7,7 +7,7 @@ Usage:
 
 import sys
 
-from topologiq.core.pathfinder.beams import check_critical_beams
+from topologiq._topologiq import check_critical_beams
 from topologiq.utils.classes import CubeBeams, StandardBlock, StandardCoord
 
 
